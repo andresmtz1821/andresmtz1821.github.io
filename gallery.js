@@ -641,7 +641,8 @@ function recordar(o) {
 }
 const cab = (titulo, entrada) => `<header class="hoja-cabecera"><h2 id="pagina-titulo">${titulo}</h2><p class="hoja-entrada">${entrada}</p></header>`;
 // Fotos de cada ficha: assets/fotos/web/<clave>-<n>.webp y su miniatura <clave>-<n>-mini.webp (fuera de git)
-const FOTOS = { pecorino: 3, abinsula: 1, mantra: 4, stem: 2, robotica: 4 };
+const FOTOS = {}; // fotos.py escribe cuántas fotos tiene cada carpeta de assets/fotos
+fetch('assets/fotos/web/fotos.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { Object.assign(FOTOS, j); PAGINAS = construirPaginas(); }).catch(() => {});
 const galeria = (k, alt) => {
   const n = FOTOS[k]; if (!n) return '<figure class="hueco">Photo coming soon</figure>';
   const ruta = (i, mini) => `assets/fotos/web/${k}-${i}${mini ? '-mini' : ''}.webp`;
@@ -681,15 +682,15 @@ const bandera = (k, id) => (typeof BANDERAS[k] === 'function' ? BANDERAS[k](id) 
 const LENGUAS = [
   { k: 'mx', lengua: 'Spanish', nivel: 'Native', pais: 'Mexico', lon: -111.2, lat: 13.9 } /* lon y lat medidas sobre el mapa pintado, no geográficas */,
   { k: 'gb', lengua: 'English', nivel: 'C1', pais: 'United Kingdom', lon: -15.9, lat: 48.7 },
-  { k: 'it', lengua: 'Italian', nivel: 'B2–C1 · self-assessed', pais: 'Italy', lon: -2.8, lat: 30.4 },
+  { k: 'it', lengua: 'Italian', nivel: 'B2', pais: 'Italy', lon: -2.8, lat: 30.4 },
 ];
 const VIAGGIO = [
   { tipo: 'Italy · university internship', fecha: 'Sep–Dec 2026', titulo: 'Abinsula', texto: 'I built a tool to manage system vulnerabilities, in line with the EU Cyber Resilience Act.', sello: 'Italy', codice: 'ITA', foto: 'abinsula' },
-  { tipo: 'Agrifood · Sardinia', fecha: '2026', titulo: 'Sardinian pecorino for Mexico', texto: 'I was the representative and interpreter for Comersinergia, a Mexican distributor, in negotiations with two major Sardinian dairies: Lai Tittiri and Formaggi San Pasquale. Visiting their plants, I learned their production processes, tasted the cheeses and gathered samples to take to Mexico.', sello: 'Sardinia · Italy', codice: 'CAG', foto: 'pecorino' },
-  { tipo: 'Hospitality · Puerto Escondido', fecha: 'Winter 2024–2025', titulo: 'Mantra Hotel Boutique', texto: 'Customer service as receptionist and bartender at a boutique hotel in Zicatela, Puerto Escondido (Mexico).', sello: 'Oaxaca · Mexico', codice: 'PXM', foto: 'mantra' },
+  { tipo: 'Agrifood · Sardinia', fecha: '2026', titulo: 'Sardinian pecorino for Mexico', texto: 'I was the representative and interpreter for Comersinergia, a Mexican distributor, in negotiations with two major Sardinian dairies: Lai Tittiri and Formaggi San Pasquale. Visiting their plants, I learned their production processes, tasted the cheeses and gathered samples to take to Mexico.', sello: 'Sardinia · Italy', codice: 'CAG', foto: 'pecorino-comersinergia' },
+  { tipo: 'Hospitality · Puerto Escondido', fecha: 'Winter 2024–2025', titulo: 'Mantra Hotel Boutique', texto: 'Customer service as receptionist and bartender at a boutique hotel in Zicatela, Puerto Escondido (Mexico).', sello: 'Oaxaca · Mexico', codice: 'PXM', foto: 'mantra-hotel' },
   { tipo: 'Leadership · high school', fecha: '2023', titulo: 'Robotics: FIRST and F1 in Schools', texto: 'President and leader of my high school robotics teams in the FIRST Robotics and F1 in Schools competitions.', sello: 'Mexico', codice: 'MEX', foto: 'robotica' },
   { tipo: 'Sport · summers', fecha: 'Every summer, 2019–2024', titulo: 'Golf instructor', texto: 'During the summers I taught golf at a local club.', sello: 'Mexico', codice: 'MEX', compatta: true },
-  { tipo: 'Education · STEM', fecha: 'Jun–Jul 2024', titulo: 'STEM summer course', texto: 'I designed and taught a five-week summer course for children aged 6 to 15 to bring them closer to STEM: Lego, programming, electronics, 3D design and experiments. The course also raised funds for a project.', sello: 'Mexico', codice: 'MEX', foto: 'stem' },
+  { tipo: 'Education · STEM', fecha: 'Jun–Jul 2024', titulo: 'STEM summer course', texto: 'I designed and taught a five-week summer course for children aged 6 to 15 to bring them closer to STEM: Lego, programming, electronics, 3D design and experiments. The course also raised funds for a project.', sello: 'Mexico', codice: 'MEX', foto: 'corso-stem' },
 ];
 const parada = (p) => {
   const n = Math.min(FOTOS[p.foto] || 0, 3);
@@ -697,24 +698,31 @@ const parada = (p) => {
   return `<li class="parada${p.compatta ? ' compatta' : ''}"><div class="biglietto"><p class="tipo">${p.tipo}</p><p class="fecha">${p.fecha}</p><h3>${p.titulo}</h3><p>${p.texto}</p>${p.nota ? `<p class="pendiente">${p.nota}</p>` : ''}<span class="talloncino">${p.codice}</span></div>${cart}<span class="sello">${p.sello}</span></li>`;
 };
 const diario = (paradas) => `<div class="diario"><header class="diario-cab"><h2 id="pagina-titulo">Experience</h2></header><ol class="rotta">${paradas.map(parada).join('')}</ol></div>`;
-const PAGINAS = {
+const construirPaginas = () => ({
   experiencias: diario(VIAGGIO),
-  proyectos: cab('Projects', 'What I have built and what I learned building it. Each project will have its photos, its description and what it taught me.')
-    + ficha('Agriculture · data', 'JATA · Tomato', 'An agricultural project that combines sensors, images and yield forecasting.', 'What I learned: to be written.')
-    + ficha('Logistics · teamwork', 'Coppel · Logistics', 'As a team we studied how to redistribute cash among 21 branches in Guadalajara.', 'What I learned: to be written.'),
-  habilidades: cab('Skills', 'What I can do and where I have put it to the test.')
-    + ficha('Communication', 'Negotiating in Italian', 'The pecorino business negotiation ties this skill to my experience in Italy.', 'Concrete examples and photos will go here.')
-    + ficha('Data', 'Data analysis', 'With JATA and Coppel I worked on agriculture and logistics problems.', 'Tools, methods and results will go here.'),
+  proyectos: cab('Projects', 'What I have built, and what it is doing today.')
+    + ficha('Agriculture · AI · Aug 2025 – present', 'AI Harvest Prediction System', 'JATA × <a href="https://home.lahuerta.com.mx/" target="_blank" rel="noopener noreferrer">La Huerta</a>. A CNN-LSTM system that forecasts, every week, the kilograms of tomato each greenhouse will yield over the next 6 weeks, fusing cluster images, 5 years of climate-sensor history and production records. <strong>In production since July 2026</strong>: La Huerta uses it to plan export logistics to the US and Canada.', '', 'jata')
+    + ficha('Computer vision · JATA', 'Tomato Ripeness Classification', 'A 3-month field data collection campaign in tomato greenhouses (8,000+ images) and a dataset built from scratch: ~38,600 hand-annotated segmentation polygons and a 5-stage ripeness taxonomy defined with agronomists. YOLOv11-seg models raised test mAP50 from 46% to 62% (77% on harvest-ready fruit).', '', 'visione-pomodoro')
+    + ficha('AI agents · 2026', 'The Entity · AI Intelligence Platform', 'A multi-agent platform for an industrial company that monitors news, scores sales opportunities with an LLM, finds verified contacts and drafts first outreach emails for human approval, in a web and mobile dashboard. Built with anti-hallucination guardrails.', '', 'the-entity')
+    + ficha('Machine learning · health', 'Real-Time Audio Classifier for Clinical Monitoring', 'An ML system that classifies ambient sounds (scream, whisper, conversation) in real time to alert medical staff of emergencies. <a href="https://audio-amplitude-classifier.streamlit.app/" target="_blank" rel="noopener noreferrer">Try the demo ↗</a>', '', 'audio-clinico')
+    + ficha('Stochastic models · 2025', 'Employee Engagement Prediction', 'University project with Globant: a Markov chain model with transition matrices, Monte Carlo validation and random-walk simulations that identified critical risk patterns in employee engagement. <a href="https://globant-engagement-markov-chains.streamlit.app/" target="_blank" rel="noopener noreferrer">Try the demo ↗</a>', '', 'markov-globant')
+    + ficha('Award · 2025', 'UST D3code Hackathon', 'National Champion, Mexico, with the prototype for tomato harvest prediction that grew into the system now in production.', '', 'hackathon-d3code'),
+  habilidades: cab('Skills', 'The tools and methods I work with every day.')
+    + ficha('AI agent workflows', 'Agents and automation', 'Multi-agent orchestration, tool use and MCP, human-in-the-loop review and cost controls, with Claude Code, Cursor and the Claude Agent SDK.', '', 'agenti-ia')
+    + ficha('LLM evaluation & data', 'Evaluating AI and its data', 'Rubric and pairwise evaluation, LLM-as-judge, annotation and labeling guidelines, data QA and red-teaming.', '', 'valutazione-llm')
+    + ficha('Generative AI', 'Generating with AI', 'Prompt engineering, structured outputs and AI image and video generation (Higgsfield).', '', 'ia-generativa')
+    + ficha('ML & engineering', 'Building and shipping', 'Python, SQL, PyTorch, TensorFlow, YOLO, FastAPI, Docker, GCP, Git and Linux.', '', 'ml-ingegneria'),
   lenguajes: cab('Languages', 'Three languages, three countries.')
     + `<div class="banderas">${LENGUAS.map((l, i) => `<figure style="--i:${i}">${bandera(l.k, 'ujp')}<figcaption><strong>${l.lengua}</strong><span>${l.nivel}</span></figcaption></figure>`).join('')}</div>`,
-  formacion: cab('Education', 'Where I study and what it is giving me.')
-    + ficha('University', 'Tecnológico de Monterrey', 'I study Data Science and Mathematics.', 'Dates, main subjects and photos will go here.'),
+  formacion: cab('Education', 'Where I study.')
+    + ficha('B.S. · expected June 2027', 'Tecnológico de Monterrey', 'B.S. in Data Science and Mathematics, Guadalajara campus. GPA 92.31. Relevant coursework: Machine Learning, Deep Learning, Statistics, Advanced Probability, Uncertainty Analysis and Applied Multivariate Methods.', '', 'tec-monterrey'),
   filosofia: `<div class="pagina-libro"><h2 id="pagina-titulo">Philosophy</h2><p class="cita">A page for my own words.</p><p class="pendiente">Here I will write, concisely, my philosophy.</p><p class="folio">— VI —</p></div>`,
   hobbies: cab('Hobbies', 'What I do when I am not working.')
     + ficha('Sailing', 'ILCA 7 (Laser)', 'I sail the ILCA 7 in Mexico.', 'My sailing story and photos will go here.')
     + ficha('Travel', 'Travel', '', 'Space reserved for photos and stories.')
     + ficha('Sport', 'And much more', '', 'Space reserved for other sports and passions.'),
-};
+});
+let PAGINAS = construirPaginas(); // se rehace cuando llega fotos.json
 let paginaTema = '';
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const anim = (el, cuadros, opciones) => el.animate(cuadros, { fill: 'both', easing: 'ease-in-out', ...opciones }).finished;

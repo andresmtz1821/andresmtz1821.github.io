@@ -415,3 +415,27 @@ body:is(.portada,.llegando) #nube{pointer-events:none}
 #visor-chiudi:focus-visible{outline:3px solid #f2a04a;outline-offset:3px}
 @keyframes visor-in{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){#visor{animation:none}}
+
+/* ───────── Skills: índice de revista ───────── */
+.hoja-marco:has(.indice){background:radial-gradient(circle at 15% 0,#c9e26522,#0000 40%),#12352b;color:#efe6d2}
+.hoja-marco:has(.indice) #pagina-cerrar{background:#efe6d2;color:#12352b;border-color:#efe6d2}
+.hoja-marco:has(.indice) #pagina-cerrar:focus-visible{outline:3px solid #c9e265;outline-offset:3px}
+.indice{--papel:#efe6d2;--lima:#c9e265;--verde:#12352b;--serif-i:"Cormorant Garamond",Georgia,serif;font-family:ui-sans-serif,system-ui,sans-serif}
+#hoja .indice-cab h2{margin:1.6rem 0 2.2rem;padding-bottom:1rem;border-bottom:1px solid #efe6d24d;font:700 clamp(4rem,12vw,8rem)/.85 var(--serif-i);letter-spacing:-.02em;color:var(--papel)}
+.indice-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,5vw,4.5rem)}
+.indice-sez{margin:0 0 1.4rem;font:600 .72rem/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--lima)}
+.indice .tec{list-style:none;margin:0;padding:0;counter-reset:tec}
+.indice .tec>li{counter-increment:tec;position:relative;padding:0 0 1.6rem 4.2rem;margin-bottom:1.6rem;border-bottom:1px dashed #efe6d233}
+.indice .tec>li::before{content:counter(tec,decimal-leading-zero);position:absolute;left:0;top:-.35rem;font:700 2.9rem/1 var(--serif-i);color:var(--lima)}
+.indice .tec h4{margin:0 0 .75rem;font:700 1.55rem/1.05 var(--serif-i);color:var(--papel)}
+.indice .tec ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.indice .tec ul li{padding:.28rem .65rem;border:1px solid #efe6d259;border-radius:99px;font-size:.78rem;line-height:1.2;color:#efe6d2e6}
+.indice .uma{list-style:none;margin:0;padding:0}
+.indice .uma li{padding:.7rem 0 .75rem;border-bottom:1px solid #efe6d22e;font:700 clamp(1.35rem,2.4vw,1.75rem)/1.1 var(--serif-i);color:var(--papel)}
+.indice .uma li::before{content:"“";margin-right:.25rem;color:var(--lima)}
+.indice .uma li:first-child{padding-top:0}
+@media (max-width:700px){
+  .indice-cols{grid-template-columns:1fr}
+  .indice .tec>li{padding-left:3.3rem}
+  .indice .tec>li::before{font-size:2.3rem}
+}

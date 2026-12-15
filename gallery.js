@@ -698,6 +698,16 @@ const parada = (p) => {
   return `<li class="parada${p.compatta ? ' compatta' : ''}"><div class="biglietto"><p class="tipo">${p.tipo}</p><p class="fecha">${p.fecha}</p><h3>${p.titulo}</h3><p>${p.texto}</p>${p.nota ? `<p class="pendiente">${p.nota}</p>` : ''}<span class="talloncino">${p.codice}</span></div>${cart}<span class="sello">${p.sello}</span></li>`;
 };
 const diario = (paradas) => `<div class="diario"><header class="diario-cab"><h2 id="pagina-titulo">Experience</h2></header><ol class="rotta">${paradas.map(parada).join('')}</ol></div>`;
+const TECNICHE = [
+  ['Agents & automation', ['Multi-agent orchestration', 'Tool use & MCP', 'Human-in-the-loop review', 'Cost controls', 'Claude Code', 'Cursor', 'Claude Agent SDK']],
+  ['Evaluating AI & data', ['Rubric & pairwise evaluation', 'LLM-as-judge', 'Annotation & labeling guidelines', 'Data QA', 'Red-teaming']],
+  ['Generative AI', ['Prompt engineering', 'Structured outputs', 'AI image & video (Higgsfield)']],
+  ['ML & engineering', ['Python', 'SQL', 'PyTorch', 'TensorFlow', 'YOLO', 'FastAPI', 'Docker', 'GCP', 'Git', 'Linux']],
+];
+const UMANE = ['Making complex things simple', 'Negotiating across languages', 'Clear one-to-one conversations', 'Speaking in public', 'Leading a team', 'Working in a team', 'Caring for customers', 'Starting things from scratch', 'Learning fast', 'Adapting to new countries', 'A critical eye on AI output'];
+const indice = (tec, uma) => `<div class="indice"><header class="indice-cab"><h2 id="pagina-titulo">Skills</h2></header><div class="indice-cols">`
+  + `<section aria-labelledby="ind-tec"><h3 id="ind-tec" class="indice-sez">Technical</h3><ol class="tec">${tec.map(([t, l]) => `<li><h4>${t}</h4><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></li>`).join('')}</ol></section>`
+  + `<section aria-labelledby="ind-uma"><h3 id="ind-uma" class="indice-sez">Human</h3><ul class="uma">${uma.map((x) => `<li>${x}</li>`).join('')}</ul></section></div></div>`;
 const construirPaginas = () => ({
   experiencias: diario(VIAGGIO),
   proyectos: cab('Projects', 'What I have built, and what it is doing today.')
@@ -708,11 +718,7 @@ const construirPaginas = () => ({
     + ficha('Stochastic models · 2025', 'Employee Engagement Prediction', 'University project with Globant: a Markov chain model with transition matrices, Monte Carlo validation and random-walk simulations that identified critical risk patterns in employee engagement. <a href="https://globant-engagement-markov-chains.streamlit.app/" target="_blank" rel="noopener noreferrer">Try the demo ↗</a>', '', 'markov-globant')
     + ficha('AI agents · university team · 2026', 'FLI Holdings · Multi-Agent Financial Copilot', 'With my university team, we turned 4 months of raw financials from a 5-branch restaurant group into executive memos with prioritized actions. A three-agent pipeline with typed Pydantic contracts: one agent analyzes the numbers, one extracts strengths, risks and sentiment from PDFs and scanned documents (OCR, ChromaDB embeddings, schema-constrained Claude extraction), and one merges both into a PDF memo. Every figure in the what-if scenarios is computed without the LLM and covered by 42 tests. Python, Claude API, FastAPI, React/TypeScript. <a href="https://github.com/andresmtz1821/FLI-Holding-Agents" target="_blank" rel="noopener noreferrer">See on GitHub ↗</a>', '', 'fli-holdings')
     + ficha('Award · 2025', 'UST D3code Hackathon', 'National Champion, Mexico, with the prototype for tomato harvest prediction that grew into the system now in production.', '', 'hackathon-d3code'),
-  habilidades: cab('Skills', 'The tools and methods I work with every day.')
-    + ficha('AI agent workflows', 'Agents and automation', 'Multi-agent orchestration, tool use and MCP, human-in-the-loop review and cost controls, with Claude Code, Cursor and the Claude Agent SDK.', '', 'agenti-ia')
-    + ficha('LLM evaluation & data', 'Evaluating AI and its data', 'Rubric and pairwise evaluation, LLM-as-judge, annotation and labeling guidelines, data QA and red-teaming.', '', 'valutazione-llm')
-    + ficha('Generative AI', 'Generating with AI', 'Prompt engineering, structured outputs and AI image and video generation (Higgsfield).', '', 'ia-generativa')
-    + ficha('ML & engineering', 'Building and shipping', 'Python, SQL, PyTorch, TensorFlow, YOLO, FastAPI, Docker, GCP, Git and Linux.', '', 'ml-ingegneria'),
+  habilidades: indice(TECNICHE, UMANE),
   lenguajes: cab('Languages', 'Three languages, three countries.')
     + `<div class="banderas">${LENGUAS.map((l, i) => `<figure style="--i:${i}">${bandera(l.k, 'ujp')}<figcaption><strong>${l.lengua}</strong><span>${l.nivel}</span></figcaption></figure>`).join('')}</div>`,
   formacion: cab('Education', 'Where I study.')

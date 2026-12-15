@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8d837c">
+<title>Andrés Martínez Almazán</title>
+<link rel="preload" href="vendor/fuentes/cormorant-garamond-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="gallery.css?v=2">
+<noscript><style>#portada{display:none}</style></noscript>
+<link rel="modulepreload" href="vendor/three/three.module.js">
+<link rel="modulepreload" href="vendor/three/three.core.js">
+</head>
+<body data-palette="Ultramar" class="portada">
+
+<div id="portada" aria-hidden="true">
+  <i class="bruma b1"></i><i class="bruma b2"></i><i class="bruma b3"></i>
+  <p class="portada-nombre"><span>Andrés</span> <span>Martínez</span> <span>Almazán</span></p>
+</div>
+
+<canvas id="sala" tabindex="0" aria-label="Andrés's gallery in first person. Use the up and down arrows to walk and each painting's button to open its story."></canvas>
+
+<header class="marca">
+  <h1>Andrés Martínez Almazán</h1>
+  <div class="marca-lado">
+    <nav class="contactos" aria-label="Contacts">
+      <a href="https://www.linkedin.com/in/andresmtzalmazan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.4 3.5a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8ZM3.8 9h3.2v11.5H3.8V9Zm5.3 0h3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.4 0 4.6 2 4.6 5.3v6.5H17v-5.8c0-1.6-.3-3-2.1-3s-2.6 1.3-2.6 3v5.8H9.1V9Z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<div id="puntos"></div>
+
+<section id="bienvenida" aria-label="Welcome">
+  <span class="vaho v1"></span><span class="vaho v2"></span><span class="vaho v3"></span>
+  <div id="nube">
+    <p>Hi! Welcome to my journey. Come along: I'll show you my experience, my projects, what I've learned, my skills and much more.</p>
+    <button id="entrar" type="button">Start the journey</button>
+  </div>
+</section>
+
+<aside id="guia" hidden>
+  <button id="guia-retrato" type="button" aria-label="About Andrés"><img src="assets/recorrido/avatar-retrato.webp" alt=""></button>
+  <p id="guia-texto" aria-live="polite"></p>
+</aside>
+
+<div id="controles" hidden>
+  <button id="atras" type="button" aria-label="Back" title="Back (hold)">‹</button>
+  <label class="tramo"><span>Entrance</span><input id="avance" type="range" min="0" max="1000" value="0" aria-label="Progress through the corridor"><span>Hobbies</span></label>
+  <button id="adelante" type="button" aria-label="Forward" title="Forward (hold)">›</button>
+</div>
+
+<footer class="pie"><a href="https://www.linkedin.com/in/andresmtzalmazan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
+
+<dialog id="historia" aria-labelledby="historia-titulo">
+  <button id="historia-cerrar" type="button">← Back to the hall</button>
+  <p id="historia-capitulo"></p>
+  <h2 id="historia-titulo"></h2>
+  <div id="historia-contenido"></div>
+</dialog>
+
+<dialog id="pagina" aria-labelledby="pagina-titulo">
+  <div class="hoja-marco"><button id="pagina-cerrar" type="button">← Back to the gallery</button><div id="hoja" hidden></div></div>
+  <div id="visor" role="dialog" aria-modal="true" aria-label="Foto" hidden><button id="visor-chiudi" type="button" aria-label="Close photo">×</button><img alt=""></div>
+  <div id="marea" aria-hidden="true" hidden><i></i><i></i><i></i>
+    <div id="cine"><img id="cine-img" alt=""><div id="spot"></div></div><div id="destello"></div>
+    <div id="libro"><div class="pag"></div><div class="pag"></div><div class="pag"></div><div class="pag"></div><div class="pag"></div><div class="pag"></div><div class="pag"></div></div>
+    <div id="gol"><div id="red"></div>
+      <img id="balon" src="assets/cuadros/balon.webp" alt=""></div>
+    <div id="velo"></div>
+    <div id="rotulo"></div>
+    <button id="saltar" type="button">Skip ›</button>
+  </div>
+</dialog>
+
+<noscript><p class="sin-script">This gallery needs JavaScript. You can find me on <a href="https://www.linkedin.com/in/andresmtzalmazan/">LinkedIn</a>.</p></noscript>
+<script type="module" src="gallery.js?v=2"></script>
+</body>
+</html>
